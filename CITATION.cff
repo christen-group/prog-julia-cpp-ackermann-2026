@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "Programming Language Considerations for Agent-Based Economic Modelling: Julia and C++ Benchmarks"
+message: "If you use this software, please cite the bachelor's thesis."
+type: software
+authors:
+  - given-names: Mael
+    family-names: Ackermann
+    affiliation: "FHNW University of Applied Sciences and Arts Northwestern Switzerland"
+repository-code: "https://github.com/christen-group/prog-julia-cpp-ackermann-2026"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-20"
+keywords:
+  - agent-based modeling
+  - computational economics
+  - high-performance computing
+  - Julia
+  - C++
+  - bounds checking
+preferred-citation:
+  type: thesis
+  thesis-type: "Bachelor's thesis"
+  title: "Programming Language Considerations for Agent-Based Economic Modelling"
+  authors:
+    - given-names: Mael
+      family-names: Ackermann
+  year: 2026
+  institution:
+    name: "FHNW University of Applied Sciences and Arts Northwestern Switzerland"
+  url: "https://studierendenprojekte.wirtschaft.fhnw.ch/view/4899"

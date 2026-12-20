@@ -1,0 +1,20 @@
+# Compiled binaries & build artefacts
+*.exe
+*.o
+*.obj
+*.pdb
+*.ilk
+*.lib
+*.out
+build/
+
+# Julia
+*.jl.cov
+*.jl.mem
+Manifest.toml
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
