@@ -1,0 +1,3 @@
+[21:28:00] Julia A        W=100000    median 2.969 s
+[21:28:21] Julia B        W=100000    median 3.331 s
+[21:28:41] Julia C        W=100000    median 3.329 s

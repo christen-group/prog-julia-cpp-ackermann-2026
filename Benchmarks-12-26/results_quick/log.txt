@@ -1,0 +1,23 @@
+[21:23:43] compiling: clang++ -std=c++17 -O2 -march=native -mtune=native -flto -fuse-ld=lld -fno-math-errno -o C:\Users\<user>\Downloads\benchmark_kit_ackermann\build\labour_model_unchecked.exe C:\Users\<user>\Downloads\benchmark_kit_ackermann\labour_model.cpp
+[21:23:44] compiling: clang++ -std=c++17 -O2 -march=native -mtune=native -flto -fuse-ld=lld -fno-math-errno -DCHECKED -o C:\Users\<user>\Downloads\benchmark_kit_ackermann\build\labour_model_checked.exe C:\Users\<user>\Downloads\benchmark_kit_ackermann\labour_model.cpp
+[21:23:45] === 1. Main configuration: baseline and all redesigned variants ===
+[21:23:48] Julia baseline W=20000     median 0.094 s
+[21:23:48] Julia A        W=20000     median 0.029 s
+[21:23:48] Julia B        W=20000     median 0.018 s
+[21:23:49] Julia C        W=20000     median 0.018 s
+[21:23:49] Julia D        W=20000     median 0.020 s
+[21:23:50] Julia E        W=20000     median 0.029 s
+[21:23:51] C++   baseline unchecked W=20000     median 0.108 s
+[21:23:51] C++   index    unchecked W=20000     median 0.019 s
+[21:23:51] C++   range    unchecked W=20000     median 0.019 s
+[21:23:51] C++   index    checked   W=20000     median 0.034 s
+[21:23:51] C++   range    checked   W=20000     median 0.037 s
+[21:23:51] === 2. Plausibility check with julia --check-bounds=yes ===
+[21:23:58] === 3. Scaling (F = W/50) ===
+[21:23:58] Julia A        W=40000     median 0.109 s
+[21:23:59] Julia B        W=40000     median 0.072 s
+[21:23:59] Julia D        W=40000     median 0.077 s
+[21:23:59] C++   index    unchecked W=40000     median 0.081 s
+[21:24:00] C++   range    unchecked W=40000     median 0.080 s
+[21:24:01] outcome check written to outcome_check.txt
+[21:24:01] DONE. Please zip the folder C:\Users\<user>\Downloads\benchmark_kit_ackermann\results_quick and send it back.

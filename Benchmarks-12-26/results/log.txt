@@ -1,0 +1,33 @@
+[21:24:48] compiling: clang++ -std=c++17 -O2 -march=native -mtune=native -flto -fuse-ld=lld -fno-math-errno -o C:\Users\<user>\Downloads\benchmark_kit_ackermann\build\labour_model_unchecked.exe C:\Users\<user>\Downloads\benchmark_kit_ackermann\labour_model.cpp
+[21:24:49] compiling: clang++ -std=c++17 -O2 -march=native -mtune=native -flto -fuse-ld=lld -fno-math-errno -DCHECKED -o C:\Users\<user>\Downloads\benchmark_kit_ackermann\build\labour_model_checked.exe C:\Users\<user>\Downloads\benchmark_kit_ackermann\labour_model.cpp
+[21:24:50] === 1. Main configuration: baseline and all redesigned variants ===
+[21:25:32] Julia baseline W=100000    median 3.592 s
+[21:25:44] Julia A        W=100000    median 0.968 s
+[21:25:52] Julia B        W=100000    median 0.648 s
+[21:25:59] Julia C        W=100000    median 0.633 s
+[21:26:08] Julia D        W=100000    median 0.728 s
+[21:26:19] Julia E        W=100000    median 0.916 s
+[21:26:55] C++   baseline unchecked W=100000    median 3.167 s
+[21:27:03] C++   index    unchecked W=100000    median 0.714 s
+[21:27:10] C++   range    unchecked W=100000    median 0.718 s
+[21:27:24] C++   index    checked   W=100000    median 1.240 s
+[21:27:38] C++   range    checked   W=100000    median 1.213 s
+[21:27:38] === 2. Plausibility check with julia --check-bounds=yes ===
+[21:28:42] === 3. Scaling (F = W/50) ===
+[21:29:16] Julia A        W=250000    median 5.645 s
+[21:29:38] Julia B        W=250000    median 3.684 s
+[21:30:04] Julia D        W=250000    median 4.152 s
+[21:30:29] C++   index    unchecked W=250000    median 4.126 s
+[21:30:53] C++   range    unchecked W=250000    median 4.135 s
+[21:33:06] Julia A        W=500000    median 21.883 s
+[21:34:32] Julia B        W=500000    median 14.261 s
+[21:36:07] Julia D        W=500000    median 15.667 s
+[21:37:42] C++   index    unchecked W=500000    median 15.826 s
+[21:39:17] C++   range    unchecked W=500000    median 15.808 s
+[21:49:02] Julia A        W=1000000   median 97.316 s
+[21:55:36] Julia B        W=1000000   median 65.392 s
+[22:02:41] Julia D        W=1000000   median 70.801 s
+[22:09:58] C++   index    unchecked W=1000000   median 72.551 s
+[22:17:23] C++   range    unchecked W=1000000   median 73.784 s
+[22:17:25] outcome check written to outcome_check.txt
+[22:17:25] DONE. Please zip the folder C:\Users\<user>\Downloads\benchmark_kit_ackermann\results and send it back.

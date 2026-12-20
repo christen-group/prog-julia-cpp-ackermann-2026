@@ -29,6 +29,7 @@ The model is inspired by Axtell & Farmer (2025) and by the Oxford INET [macro-ma
 - **`Labor_ABM_orig_plotting/`:** the original algorithm with per-step metrics and an interactive HTML report (Plotly) of the simulation results.
 - **`Labor_ABM_opt/`:** redesigned algorithm. Firing runs in a single pass over the workers, and hiring and wage decay iterate only over the gathered unemployed workers. The Julia version uses `@inbounds` with up-front input validation and `@simd`.
 - **`Benchmarks-11-26/`:** bounds-checking overhead benchmark for the redesigned algorithm: default checks, `@inbounds`, and `@inbounds` + `@simd` in Julia; `operator[]` vs. `.at()` and index vs. range-for loops in C++. Each variant gets one full-size warm-up and 10 timed runs, and the median, minimum, and maximum are reported.
+- **`Benchmarks-12-26/`:** extended benchmark for the paper *Bounds Checking, Loop Structure, and Algorithm Design in Julia and C++* (Ackermann and Christen, in preparation): Julia variants A–E including range-style loops, C++ index loops identical to the Julia version, ten runs of every variant including the baseline, and a scaling study up to 1,000,000 workers. One script runs everything; the recorded results are included. See `Benchmarks-12-26/README.md`.
 
 ---
 
@@ -73,9 +74,16 @@ prog-julia-cpp-ackermann-2026/
 │   ├── optimised_labour_abm.jl               # Redesigned algorithm, Julia (@inbounds + @simd)
 │   ├── optimised_labour_abm.cpp              # Redesigned algorithm, C++
 │   └── results.md
-└── Benchmarks-11-26/
-    ├── bounds_check_benchmark.jl             # Julia variants: default, @inbounds, @inbounds + @simd
-    └── bounds_check_benchmark.cpp            # C++ variants: [] vs .at(), index vs range-for
+├── Benchmarks-11-26/
+│   ├── bounds_check_benchmark.jl             # Julia variants: default, @inbounds, @inbounds + @simd
+│   └── bounds_check_benchmark.cpp            # C++ variants: [] vs .at(), index vs range-for
+└── Benchmarks-12-26/                         # Benchmarks for the paper (see its README)
+    ├── README.md
+    ├── labour_model.jl                       # Julia: baseline and variants A–E
+    ├── labour_model.cpp                      # C++: baseline, index and range-for; [] or .at()
+    ├── run_benchmarks.jl                     # Builds and runs everything, writes results/
+    ├── results/                              # Recorded full run used in the paper
+    └── results_quick/                        # Recorded short test run
 ```
 
 ---
@@ -127,6 +135,16 @@ clang++ -O2 -march=native -mtune=native -flto -fuse-ld=lld -fno-math-errno -DCHE
 clang++ -O2 -march=native -mtune=native -flto -fuse-ld=lld -fno-math-errno -DINDEX_LOOPS            Benchmarks-11-26/bounds_check_benchmark.cpp -o bench_idx_unchecked.exe
 clang++ -O2 -march=native -mtune=native -flto -fuse-ld=lld -fno-math-errno -DINDEX_LOOPS -DCHECKED  Benchmarks-11-26/bounds_check_benchmark.cpp -o bench_idx_checked.exe
 ```
+
+### 5. Paper benchmarks (`Benchmarks-12-26/`)
+
+```bash
+cd Benchmarks-12-26
+julia run_benchmarks.jl --quick   # short test
+julia run_benchmarks.jl           # full run, about one hour
+```
+
+The script compiles the C++ code itself (with `-std=c++17` and the flags above) and writes all raw times and summaries to `results/`. Details are in `Benchmarks-12-26/README.md`.
 
 ---
 

@@ -1,0 +1,4 @@
+language,variant,bounds_checks,W,F,steps,julia_check_bounds_flag,n,median_s,min_s,q1_s,q3_s,median_s_per_step
+Julia,A,per access,100000,2000,110,yes,5,2.968547,2.960710,2.963141,2.969152,0.026986789
+Julia,B,up-front only,100000,2000,110,yes,5,3.330628,3.329878,3.330103,3.332960,0.030278436
+Julia,C,up-front only,100000,2000,110,yes,5,3.328748,3.326424,3.327725,3.330555,0.030261349

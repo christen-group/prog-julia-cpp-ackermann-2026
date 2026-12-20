@@ -1,0 +1,32 @@
+date: 2026-12-18T21:23:42.968
+init placeholder still in use: false
+quick mode: true
+
+--- Julia versioninfo ---
+Julia Version 1.12.6
+Commit 15346901f0 (2026-04-09 19:20 UTC)
+Build Info:
+  Official https://julialang.org release
+Platform Info:
+  OS: Windows (x86_64-w64-mingw32)
+  CPU: 8 × Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz
+  WORD_SIZE: 64
+  LLVM: libLLVM-18.1.7 (ORCJIT, skylake)
+  GC: Built with stock GC
+Threads: 1 default, 1 interactive, 1 GC (on 8 virtual cores)
+threads: 1
+
+--- CPU ---
+Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz x 8
+total memory (GB): 63.9
+
+--- C++ compiler ---
+clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+Target: x86_64-pc-windows-msvc
+Thread model: posix
+InstalledDir: C:\Program Files\LLVM\bin
+
+flags: -std=c++17 -O2 -march=native -mtune=native -flto -fuse-ld=lld -fno-math-errno
+
+--- Windows power plan ---
+GUID des Energieschemas: 381b4222-f694-41f0-9685-ff5bb260df2e  (Ausbalanciert)

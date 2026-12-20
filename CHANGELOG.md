@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- `Benchmarks-12-26/`: benchmark code and recorded results for the paper *Bounds Checking, Loop Structure, and Algorithm Design in Julia and C++* (Julia variants A–E, C++ index and range-for loops with `operator[]` and `.at()`, ten runs per variant including the baseline, `--check-bounds=yes` cross-check, scaling study up to 1,000,000 workers).
+- README: description of the new folder and how to run it.
+
 ## [1.0.0] - 2026-12-20
 
 Initial release accompanying the bachelor's thesis *Programming Language Considerations for Agent-Based Economic Modelling* (FHNW, 2026).
