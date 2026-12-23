@@ -2,7 +2,7 @@
 
 Benchmark code and recorded results for the paper
 
-> Mael Ackermann and Patrik Christen. *Bounds Checking, Loop Structure, and Algorithm Design in Julia and C++.* Manuscript in preparation for *The Art, Science, and Engineering of Programming*.
+> Mael Ackermann and Patrik Christen. *Bounds Checking, Loop Structure, and Algorithm Design in Julia and C++.* Manuscript in preparation.
 
 This folder extends the thesis benchmarks in `../Benchmarks-11-26/`. It adds two Julia variants with range-style loops (D and E), C++ index loops structured identically to the Julia version, ten measured runs of every variant including the baseline, the `--check-bounds=yes` cross-check, and larger populations for a scaling study. One script builds and runs everything and writes all raw times and summaries.
 
