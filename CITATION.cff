@@ -5,7 +5,7 @@ type: software
 authors:
   - given-names: Mael
     family-names: Ackermann
-    affiliation: "FHNW University of Applied Sciences and Arts Northwestern Switzerland"
+    affiliation: "Institute for Information Systems, FHNW University of Applied Sciences and Arts Northwestern Switzerland"
 repository-code: "https://github.com/christen-group/prog-julia-cpp-ackermann-2026"
 license: MIT
 version: "1.0.0"
